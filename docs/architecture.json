@@ -1,0 +1,413 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "FoodieMerge Website Architecture",
+    "output": ".archify/architecture-foodymerge-website-overview-20261003-200743/foodymerge-website-overview.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "git@github.com:inceptyon-labs/foodiemerge-website.git",
+      "link_mode": "local-only",
+      "revision": "a56a78fcddf8c9b4b9ece224fbcbce9a5570fe02"
+    }
+  },
+  "components": [
+    {
+      "id": "visitor",
+      "type": "external",
+      "label": "Visitor",
+      "sublabel": "browser",
+      "pos": [
+        40,
+        200
+      ],
+      "size": [
+        130,
+        60
+      ]
+    },
+    {
+      "id": "stores",
+      "type": "external",
+      "label": "App Store / Play",
+      "sublabel": "download targets",
+      "pos": [
+        40,
+        340
+      ],
+      "size": [
+        150,
+        60
+      ],
+      "sources": [
+        {
+          "path": "index.template.html",
+          "line": 175,
+          "end_line": 190,
+          "label": "store links"
+        }
+      ]
+    },
+    {
+      "id": "headers",
+      "type": "security",
+      "label": "_headers policy",
+      "sublabel": "CSP, HSTS, cache",
+      "pos": [
+        270,
+        60
+      ],
+      "size": [
+        150,
+        64
+      ],
+      "sources": [
+        {
+          "path": "_headers",
+          "line": 6,
+          "end_line": 12,
+          "label": "security headers"
+        }
+      ]
+    },
+    {
+      "id": "edge",
+      "type": "cloud",
+      "label": "Static host",
+      "sublabel": "Cloudflare deploy",
+      "pos": [
+        270,
+        200
+      ],
+      "size": [
+        130,
+        60
+      ],
+      "sources": [
+        {
+          "path": "i18n/README.md",
+          "line": 4,
+          "end_line": 6,
+          "label": "Cloudflare deploy"
+        },
+        {
+          "path": "_headers",
+          "line": 1,
+          "end_line": 12,
+          "label": "headers file"
+        }
+      ]
+    },
+    {
+      "id": "assets",
+      "type": "cloud",
+      "label": "styles.css + assets",
+      "sublabel": "images, icons, og",
+      "pos": [
+        520,
+        60
+      ],
+      "size": [
+        150,
+        64
+      ],
+      "sources": [
+        {
+          "path": "index.template.html",
+          "line": 66,
+          "label": "styles link"
+        },
+        {
+          "path": "_headers",
+          "line": 14,
+          "end_line": 18,
+          "label": "cache rules"
+        }
+      ]
+    },
+    {
+      "id": "pages",
+      "type": "frontend",
+      "label": "Localized pages",
+      "sublabel": "/ + de ja ko fr es",
+      "pos": [
+        520,
+        200
+      ],
+      "size": [
+        150,
+        90
+      ],
+      "sources": [
+        {
+          "path": "i18n/build.mjs",
+          "line": 14,
+          "end_line": 21,
+          "label": "locales"
+        },
+        {
+          "path": "i18n/README.md",
+          "line": 1,
+          "end_line": 6,
+          "label": "static HTML"
+        }
+      ]
+    },
+    {
+      "id": "router",
+      "type": "frontend",
+      "label": "Language router",
+      "sublabel": "root only, fm_lang",
+      "pos": [
+        790,
+        340
+      ],
+      "size": [
+        150,
+        60
+      ],
+      "sources": [
+        {
+          "path": "index.template.html",
+          "line": 7,
+          "end_line": 28,
+          "label": "inline head script"
+        }
+      ]
+    },
+    {
+      "id": "mainjs",
+      "type": "frontend",
+      "label": "main.js",
+      "sublabel": "merge demo, nav",
+      "pos": [
+        790,
+        200
+      ],
+      "size": [
+        130,
+        60
+      ],
+      "sources": [
+        {
+          "path": "main.js",
+          "line": 1,
+          "end_line": 12,
+          "label": "merge-loop demo"
+        },
+        {
+          "path": "index.template.html",
+          "line": 825,
+          "label": "defer script"
+        }
+      ]
+    },
+    {
+      "id": "fonts",
+      "type": "external",
+      "label": "Google Fonts",
+      "sublabel": "Nunito",
+      "pos": [
+        790,
+        60
+      ],
+      "size": [
+        130,
+        60
+      ],
+      "sources": [
+        {
+          "path": "index.template.html",
+          "line": 60,
+          "end_line": 65,
+          "label": "fonts link"
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "type": "backend",
+      "label": "i18n/build.mjs",
+      "sublabel": "Node generator",
+      "pos": [
+        520,
+        360
+      ],
+      "size": [
+        150,
+        60
+      ],
+      "sources": [
+        {
+          "path": "i18n/build.mjs",
+          "line": 79,
+          "end_line": 84,
+          "label": "writes pages"
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "type": "database",
+      "label": "Template + strings",
+      "sublabel": "en de ja ko fr es",
+      "pos": [
+        520,
+        500
+      ],
+      "size": [
+        150,
+        60
+      ],
+      "sources": [
+        {
+          "path": "i18n/build.mjs",
+          "line": 23,
+          "end_line": 26,
+          "label": "reads inputs"
+        }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "security-group",
+      "label": "Cloudflare static host",
+      "wraps": [
+        "headers",
+        "edge",
+        "assets",
+        "pages"
+      ]
+    },
+    {
+      "kind": "security-group",
+      "label": "Browser sandbox (CSP)",
+      "wraps": [
+        "router",
+        "mainjs"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Author machine (build)",
+      "wraps": [
+        "build",
+        "sources"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "visitor-to-edge",
+      "from": "visitor",
+      "to": "edge",
+      "label": "HTTPS GET",
+      "variant": "emphasis"
+    },
+    {
+      "id": "headers-to-edge",
+      "from": "headers",
+      "to": "edge",
+      "label": "applied",
+      "variant": "security"
+    },
+    {
+      "id": "edge-to-pages",
+      "from": "edge",
+      "to": "pages",
+      "label": "serves HTML",
+      "variant": "emphasis"
+    },
+    {
+      "id": "pages-to-assets",
+      "from": "pages",
+      "to": "assets",
+      "label": "link, img"
+    },
+    {
+      "id": "pages-to-router",
+      "from": "pages",
+      "to": "router",
+      "label": "inline script",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "pages-to-mainjs",
+      "from": "pages",
+      "to": "mainjs",
+      "label": "defer",
+      "variant": "emphasis",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "pages-to-fonts",
+      "from": "pages",
+      "to": "fonts",
+      "label": "font CSS",
+      "variant": "dashed",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "visitor-to-stores",
+      "from": "visitor",
+      "to": "stores",
+      "label": "store link",
+      "variant": "dashed"
+    },
+    {
+      "id": "build-to-pages",
+      "from": "build",
+      "to": "pages",
+      "label": "writes HTML"
+    },
+    {
+      "id": "sources-to-build",
+      "from": "sources",
+      "to": "build",
+      "label": "reads"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Primary path",
+      "items": [
+        "Visitor requests a page over HTTPS",
+        "Host applies _headers and serves static HTML",
+        "Browser loads styles, main.js and fonts"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Language routing",
+      "items": [
+        "Only / redirects, by navigator.languages",
+        "Manual pick stored as fm_lang always wins",
+        "hreflang alternates cover search engines"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Trust and policy",
+      "items": [
+        "CSP: script-src self, fonts from Google only",
+        "No backend, forms, or runtime API calls",
+        "gitleaks pre-commit hook guards secrets"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Supporting files",
+      "items": [
+        "app-ads.txt declares the AdMob seller",
+        "robots.txt and sitemap.xml for crawlers",
+        "llms.txt describes the game",
+        "privacy/ and support/ are hand-written pages"
+      ]
+    }
+  ]
+}
