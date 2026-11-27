@@ -2,6 +2,7 @@ User-agent: Google-adstxt
 Disallow:
 
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
 Sitemap: https://foodiemerge.com/sitemap.xml
