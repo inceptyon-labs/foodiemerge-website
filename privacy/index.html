@@ -7,7 +7,7 @@
     <title>Privacy Policy · FoodieMerge</title>
     <meta
       name="description"
-      content="How FoodieMerge handles your data. Short version: the game is offline, no account, and the only third-party data flow is the rewarded ads you choose to watch."
+      content="How FoodieMerge handles your data: no account, no name or email, and which Apple and Google services the game uses for saves, ads, statistics, and crash reports."
     />
     <meta name="author" content="Inceptyon Labs LLC" />
     <link rel="canonical" href="https://foodiemerge.com/privacy/" />
@@ -63,17 +63,17 @@
         <header class="legal__head">
           <p class="legal__kicker">Legal</p>
           <h1 class="legal__title">Privacy Policy</h1>
-          <p class="legal__meta">Last updated May 22, 2026</p>
+          <p class="legal__meta">Last updated December 28, 2026</p>
         </header>
 
         <article class="legal__body">
           <p>
-            <strong>The short version.</strong> FoodieMerge is a single-player offline
-            game. We don't make you sign in, we don't have a server, we don't sell
-            anything you do in the game. Three external services may touch the
-            game &mdash; Apple/Google for purchases, Google AdMob for optional
-            rewarded ads you choose to watch, and Firebase Crashlytics for crash
-            reports. Each one is explained below.
+            <strong>The short version.</strong> We don't make you sign in, we never
+            ask for your name or email, and we don't sell anything you do in the
+            game. FoodieMerge does use services from Apple and Google: for
+            purchases, cloud saves, leaderboards, optional rewarded ads, usage
+            statistics, crash reports, and the shared Garden Club. Each one is
+            explained below.
           </p>
 
           <h2>1. Who we are</h2>
@@ -103,7 +103,12 @@
               <tr>
                 <td>The game on your device</td>
                 <td>Your save file (town progress, items, coins).</td>
-                <td>So the game remembers where you left off. Stored locally only. Never sent anywhere.</td>
+                <td>So the game remembers where you left off. We never receive it.</td>
+              </tr>
+              <tr>
+                <td>iCloud / Google Play Games</td>
+                <td>If your device is signed in: a copy of your save file, and your scores if you open the Leaderboard tab.</td>
+                <td>To restore your farm on a new device and to rank scores. The copy is in your own Apple or Google account.</td>
               </tr>
               <tr>
                 <td>Apple App Store / Google Play</td>
@@ -112,21 +117,36 @@
               </tr>
               <tr>
                 <td>Google AdMob</td>
-                <td>If you opt in to a rewarded ad: IP address, ad/video interactions, diagnostics, and device or advertising identifiers where available.</td>
-                <td>To show a non-personalized rewarded ad, prevent fraud, and confirm you earned the reward.</td>
+                <td>When the game starts and when you watch a rewarded ad: IP address, ad/video interactions, diagnostics, and device or app identifiers where available.</td>
+                <td>To have a non-personalized rewarded ad ready, prevent fraud, and confirm you earned the reward.</td>
               </tr>
               <tr>
                 <td>Firebase Crashlytics</td>
-                <td>If the game crashes: stack trace, device model, OS version, anonymous installation ID.</td>
+                <td>When the game starts and when an error occurs: error message, stack trace, device model, OS version, anonymous installation ID.</td>
                 <td>To find and fix the bug.</td>
+              </tr>
+              <tr>
+                <td>Google Analytics for Firebase</td>
+                <td>App opens, sessions, purchase events, device model, OS version, language, approximate location from your IP address, a random installation ID, and the device identifiers listed in 3.5.</td>
+                <td>To see how many people play and how stable each version is.</td>
+              </tr>
+              <tr>
+                <td>Firebase Authentication and Remote Config</td>
+                <td>A random player ID, an installation ID, your IP address, country, language, time zone, OS version, and app version.</td>
+                <td>To protect the Garden Club and to switch on seasonal events.</td>
+              </tr>
+              <tr>
+                <td>Garden Club (Google Cloud Firestore)</td>
+                <td>If you join a garden: your random player ID, the nickname and color you pick from our list, when you joined, and the moves you make there.</td>
+                <td>To share one board between its members.</td>
               </tr>
             </tbody>
           </table>
 
           <p>
-            Nothing else. We do not collect your name, email, phone number,
-            location, contacts, photos, or any other personally identifying
-            information. The game itself does not require a sign-in.
+            We do not ask for or collect your name, email, phone number, precise
+            location, contacts, or photos. The game itself does not require a
+            sign-in.
           </p>
 
           <h2>3. The detailed version</h2>
@@ -134,16 +154,23 @@
           <h3>3.1 The game on your device</h3>
           <p>
             When you play FoodieMerge, your progress (town state, owned items,
-            coins) is saved locally on your device. We do not upload your save data
-            to any server. If you delete the app, the save is gone.
+            coins) is saved on your device. If your device is signed in to iCloud
+            or Google Play Games, the game also keeps a copy of your save there, in
+            your own account, so it can be restored on another device. We do not
+            receive that copy. Your phone's own backup may include
+            the save too. If you delete the app and have neither copy, the save is gone.
+            On Android, the game signs in to Google Play Games when it starts, if you
+            use that service. Opening the Leaderboard tab sends your score to Game
+            Center or Google Play Games, which shows it with your player name from that
+            service.
           </p>
 
           <h3>3.2 Purchases</h3>
           <p>
             If you buy an in-app purchase (a coin pack, a basket pack), the
-            transaction is handled by Apple App Store or Google Play Billing. We
-            receive a receipt confirming the purchase and an anonymous transaction
-            ID. <strong>We never see your payment method, billing address, or any
+            transaction is handled by Apple App Store or Google Play Billing. The
+            game on your device receives a receipt confirming the purchase and an
+            anonymous transaction ID. <strong>We never see your payment method, billing address, or any
             other financial information.</strong>
           </p>
           <p>
@@ -161,8 +188,10 @@
             exchange for an in-game bonus (an extra basket, a coin tip).
           </p>
           <p>
-            If you tap &ldquo;Watch ad,&rdquo; the ad is served by
-            <strong>Google AdMob</strong>. FoodieMerge requests non-personalized
+            The ads are served by <strong>Google AdMob</strong>. When the game
+            starts, it asks Google whether a consent form is required where you
+            live, and it loads one ad in advance so that it is ready if you tap
+            &ldquo;Watch ad.&rdquo; FoodieMerge requests non-personalized
             ads only, marks ad requests as child-directed and under the age of
             consent, and sets the maximum ad content rating to G. AdMob may
             receive:
@@ -171,7 +200,7 @@
             <li>Your IP address, which can be used to estimate general location</li>
             <li>Ad and video interaction events, such as impression, click, and completion</li>
             <li>Diagnostic information about the app and the ad SDK</li>
-            <li>Device or advertising identifiers where available, such as the Android advertising ID</li>
+            <li>Device or app identifiers where available. Google does not send the Android advertising ID with requests marked as child-directed</li>
           </ul>
           <p>
             Google uses this information to show the ad, measure performance,
@@ -195,18 +224,19 @@
             <li>Android: Settings &rarr; Privacy &rarr; Ads</li>
           </ul>
           <p>
-            If you never tap &ldquo;Watch ad,&rdquo; AdMob does not receive any
-            data from your device through FoodieMerge.
+            Because an ad is loaded in advance, AdMob receives the request data
+            above even if you never tap &ldquo;Watch ad.&rdquo; The ad itself plays
+            only when you tap.
           </p>
 
           <h3>3.4 Crash reports</h3>
           <p>
-            If FoodieMerge crashes while you are playing,
-            <strong>Firebase Crashlytics</strong> sends us a crash report so we can
-            fix the bug. The report includes:
+            <strong>Firebase Crashlytics</strong> tells us when the game starts, and
+            sends a report when an error occurs, even one that does not close the game,
+            so we can fix the bug. A report includes:
           </p>
           <ul>
-            <li>The stack trace of the crash</li>
+            <li>The error message and stack trace</li>
             <li>Your device model (e.g., &ldquo;iPhone 15 Pro&rdquo;)</li>
             <li>Your OS version (e.g., &ldquo;iOS 18.2&rdquo;)</li>
             <li>The app version</li>
@@ -221,15 +251,63 @@
             <a href="https://firebase.google.com/support/privacy" rel="noopener">firebase.google.com/support/privacy</a>
           </p>
 
+          <h3>3.5 Usage statistics</h3>
+          <p>
+            <strong>Google Analytics for Firebase</strong> runs when the game
+            starts, for every player. The game has no setting that turns it off. It
+            receives:
+          </p>
+          <ul>
+            <li>App opens, sessions, and in-app purchase events</li>
+            <li>Your device model, OS version, language, and app version</li>
+            <li>Your approximate location (city or region), which Google works out from your IP address</li>
+            <li>A random installation ID</li>
+            <li>The vendor identifier (IDFV) on iOS</li>
+            <li>In version 1.6.2 and earlier, the advertising ID on Android where the device provides it. Later versions do not collect it</li>
+          </ul>
+          <p>
+            We use it to count players and to measure how stable each version is.
+            It does not receive your save file or town name.
+          </p>
+
+          <h3>3.6 Garden Club and seasonal events</h3>
+          <p>
+            When the game first starts online, <strong>Firebase
+            Authentication</strong> creates a random player ID for this
+            installation. It is not linked to your name, email, or Apple or Google
+            account. On iOS it can stay on the device after you uninstall. Google also logs the IP address of that request for a few
+            weeks. <strong>Firebase Remote Config</strong> uses a random
+            installation ID, your country, language, time zone, OS version, and app
+            version to tell the game which seasonal event is running. The
+            game also asks the App Store or Google Play whether a newer version is
+            available.
+          </p>
+          <p>
+            If you create or join a Garden Club, the shared board is stored in
+            <strong>Google Cloud Firestore</strong>. Its members can see your
+            nickname, color, and contributions, and their devices receive your player
+            ID and the time you joined. You pick the nickname from our list,
+            and there is no chat. If you rename a member, the new name stays on your
+            device. The garden also keeps a record of moves with the player ID that
+            made them and the time. An invite stores its code, when it expires, and the
+            player IDs of the person who created it and the person who used it. If you
+            never create or join a garden, nothing is stored there.
+          </p>
+
           <h2>4. Children's privacy</h2>
           <p>
-            FoodieMerge is designed to be safe for children to play, but we do not
-            knowingly collect personal information from children under 13 (or the
-            equivalent minimum age in your jurisdiction).
+            FoodieMerge is designed for parents and children to play together. We
+            never ask a child for a name, email, photo, or any other contact detail.
+            The game does not ask for a player's age, so the services in section 3
+            work the same way for children and adults.
           </p>
           <p>When a child plays FoodieMerge:</p>
           <ul>
             <li>The game requires no account and asks for no personal information.</li>
+            <li>
+              Usage statistics and crash reports are sent as described in 3.4 and
+              3.5.
+            </li>
             <li>
               Rewarded ads are opt-in. If you'd like to disable them entirely for
               a child, simply don't tap &ldquo;Watch ad&rdquo; &mdash; there is no
@@ -245,7 +323,7 @@
           </ul>
           <p>
             If you are a parent or guardian and believe your child has triggered
-            data collection by AdMob or Crashlytics and you'd like that data
+            data collection by one of the services above and you'd like that data
             deleted, email
             <a href="mailto:privacy@foodiemerge.com">privacy@foodiemerge.com</a> and
             we will initiate deletion requests on your behalf.
@@ -261,21 +339,22 @@
           <ul>
             <li><strong>Know</strong> what we collect about you (this page).</li>
             <li>
-              <strong>Access</strong> your data. Since we don't store anything
-              personally identifying about you ourselves, there's typically nothing
-              for us to retrieve &mdash; but if you have outstanding AdMob,
-              Crashlytics, or store-purchase records, email us and we will
-              initiate access requests on your behalf.
+              <strong>Access</strong> your data. Email us and we will retrieve what
+              we can find in Garden Club, analytics, crash, ad, or store-purchase
+              records. The game does not show your player ID, so tell us when you
+              played, your garden nickname, or an invite code you used.
             </li>
             <li>
-              <strong>Delete</strong> your data. Uninstalling the app removes all
-              local save data. To delete crash reports or rewarded-ad data, email
+              <strong>Delete</strong> your data. Uninstalling the app removes the
+              save on your device. You can delete the iCloud or Google Play Games
+              copy in your Apple or Google account settings. To delete analytics,
+              crash, rewarded-ad, or Garden Club data, email
               <a href="mailto:privacy@foodiemerge.com">privacy@foodiemerge.com</a>.
               We will action your request within 30 days.
             </li>
             <li>
               <strong>Object</strong> to processing &mdash; you can do this at any
-              time by uninstalling the app and not using opt-in ads.
+              time by uninstalling the app.
             </li>
           </ul>
           <p>
@@ -290,8 +369,10 @@
 
           <h2>6. Data retention</h2>
           <ul>
-            <li><strong>Save data:</strong> lives on your device until you delete the app.</li>
-            <li><strong>Crash reports:</strong> retained by Firebase Crashlytics for 90 days, then deleted.</li>
+            <li><strong>Save data:</strong> lives on your device until you delete the app. A copy in iCloud or Google Play Games stays until you delete it there.</li>
+            <li><strong>Crash reports:</strong> kept by Firebase Crashlytics for 90 days, after which Google starts removing them.</li>
+            <li><strong>Usage statistics:</strong> kept in Google Analytics for 14 months at most. Copies we export to our own Google BigQuery project stay until we delete them.</li>
+            <li><strong>Player ID and Garden Club data:</strong> leaving a garden removes you from its member list. Your player ID, past moves, and invites can stay until you ask us to delete them.</li>
             <li><strong>AdMob events:</strong> retained per Google's standard ad data retention policies.</li>
             <li><strong>Purchase receipts:</strong> retained by Apple or Google under their store policies. FoodieMerge keeps local purchase grant records while the app is installed.</li>
           </ul>
